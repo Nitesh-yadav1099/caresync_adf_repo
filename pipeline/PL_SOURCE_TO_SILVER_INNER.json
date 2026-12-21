@@ -95,7 +95,7 @@
 						"referenceName": "DS_ADLS_Parquet",
 						"type": "DatasetReference",
 						"parameters": {
-							"container": "landing",
+							"container": "landing/landing",
 							"folder": {
 								"value": "@concat(\r\n    activity('Read Table Details').output.firstRow.source_system,\r\n    '/',\r\n    activity('Read Table Details').output.firstRow.source_table_name,\r\n    '/',\r\n    variables('start_time')\r\n)",
 								"type": "Expression"
