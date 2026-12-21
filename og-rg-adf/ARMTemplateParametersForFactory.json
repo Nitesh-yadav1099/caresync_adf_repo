@@ -14,6 +14,15 @@
 		"LS_AzureKeyVault_properties_typeProperties_baseUrl": {
 			"value": "https://scvault.vault.azure.net/"
 		},
+		"LS_AzureSqlDatabase_properties_typeProperties_server": {
+			"value": "og-db.database.windows.net"
+		},
+		"LS_AzureSqlDatabase_properties_typeProperties_database": {
+			"value": "og-sql-db"
+		},
+		"LS_AzureSqlDatabase_properties_typeProperties_userName": {
+			"value": "SaAdmin"
+		},
 		"LS_PostgreSql_properties_typeProperties_server": {
 			"value": "ep-holy-hill-be74puu1-pooler.c-9.us-east-2.aws.neon.tech"
 		},
@@ -22,6 +31,9 @@
 		},
 		"LS_PostgreSql_properties_typeProperties_username": {
 			"value": "neondb_owner"
+		},
+		"LS_AzureDatabricks_properties_typeProperties_existingClusterId": {
+			"value": "1127-064527-7928gzob"
 		}
 	}
 }
