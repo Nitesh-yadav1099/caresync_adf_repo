@@ -373,7 +373,7 @@
 											"parameters": {
 												"container": "landing/landing",
 												"folder": {
-													"value": "@concat(\r\n    activity('Read Table Details').output.firstRow.source_system,\r\n    '/',\r\n    activity('Read Table Details').output.firstRow.source_table_name,\r\n    '/',\r\n    variables('start_time')\r\n)",
+													"value": "@concat(\n    activity('Read Table Details').output.firstRow.source_system,\n    '/',\n    activity('Read Table Details').output.firstRow.source_table_name,\n    '/',\n    variables('start_time')\n)",
 													"type": "Expression"
 												}
 											}
@@ -429,14 +429,22 @@
 												"folder": {
 													"value": "@activity('Read Table Details').output.firstRow.source_path",
 													"type": "Expression"
-												}
+												},
+												"container": "source"
 											}
 										}
 									],
 									"outputs": [
 										{
 											"referenceName": "DS_ADLS_binary",
-											"type": "DatasetReference"
+											"type": "DatasetReference",
+											"parameters": {
+												"folder": {
+													"value": "@concat(\n    activity('Read Table Details').output.firstRow.source_system,\n    '/',\n    activity('Read Table Details').output.firstRow.source_table_name,\n    '/',\n    variables('start_time')\n)",
+													"type": "Expression"
+												},
+												"container": "landing/landing"
+											}
 										}
 									]
 								}
