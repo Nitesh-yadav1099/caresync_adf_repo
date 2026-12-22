@@ -402,10 +402,21 @@
 											"type": "BinarySource",
 											"storeSettings": {
 												"type": "AzureBlobFSReadSettings",
-												"recursive": true
+												"recursive": false,
+												"modifiedDatetimeStart": {
+													"value": "@variables('watermark_value')",
+													"type": "Expression"
+												},
+												"deleteFilesAfterCompletion": false
 											},
 											"formatSettings": {
 												"type": "BinaryReadSettings"
+											}
+										},
+										"sink": {
+											"type": "BinarySink",
+											"storeSettings": {
+												"type": "AzureBlobFSWriteSettings"
 											}
 										},
 										"enableStaging": false
@@ -420,6 +431,12 @@
 													"type": "Expression"
 												}
 											}
+										}
+									],
+									"outputs": [
+										{
+											"referenceName": "DS_ADLS_binary",
+											"type": "DatasetReference"
 										}
 									]
 								}
